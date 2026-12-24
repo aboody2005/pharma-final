@@ -1,0 +1,3530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacology (12 Lectures) — MCQ Quiz | Google Forms Format</title>
+  <style>
+    :root {
+      --gf-purple: #673ab7;
+      --gf-purple-dark: #512da8;
+      --gf-purple-light: #d1c4e9;
+      --gf-bg: #ede7f6;
+      --gf-card: #ffffff;
+      --gf-text: #202124;
+      --gf-muted: #5f6368;
+      --gf-line: #dadce0;
+      --gf-red: #d93025;
+      --gf-green: #188038;
+      --gf-green-bg: #e6f4ea;
+      --gf-red-bg: #fce8e6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--gf-bg);
+      color: var(--gf-text);
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Kufi Arabic", Tahoma, sans-serif;
+      padding: 24px 16px 80px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 770px;
+      margin: 0 auto;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--gf-card);
+      border: 1px solid var(--gf-line);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(60,64,67,0.12), 0 1px 2px rgba(60,64,67,0.24);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .card.header-card {
+      border-top: 10px solid var(--gf-purple);
+      border-radius: 8px;
+      padding-top: 18px;
+    }
+
+    .card.header-card h1 {
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--gf-text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .card.header-card .desc {
+      font-size: 14px;
+      color: var(--gf-muted);
+      line-height: 1.6;
+      border-bottom: 1px solid var(--gf-line);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card.header-card .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--gf-muted);
+    }
+
+    .meta-bar b {
+      color: var(--gf-purple);
+    }
+
+    .required-notice {
+      color: var(--gf-red);
+      font-size: 13px;
+    }
+
+    /* Question Cards */
+    .q-card {
+      border-left: 6px solid transparent;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .q-card.active {
+      border-left-color: var(--gf-purple);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .q-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--gf-text);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .q-points {
+      font-size: 13px;
+      color: var(--gf-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      background: #f1f3f4;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    /* Options */
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color .15s, border-color .15s;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      background-color: #f8f9fa;
+    }
+
+    .option-item input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #5f6368;
+      border-radius: 50%;
+      outline: none;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: border-color .15s;
+      flex-shrink: 0;
+    }
+
+    .option-item input[type="radio"]::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform .15s;
+      background-color: var(--gf-purple);
+    }
+
+    .option-item input[type="radio"]:checked {
+      border-color: var(--gf-purple);
+    }
+
+    .option-item input[type="radio"]:checked::before {
+      transform: scale(1);
+    }
+
+    .option-label {
+      font-size: 14.5px;
+      color: var(--gf-text);
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .option-letter {
+      font-weight: 600;
+      color: var(--gf-purple);
+      margin-inline-end: 4px;
+    }
+
+    /* Clear selection link */
+    .card-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--gf-line);
+    }
+
+    .btn-clear {
+      background: none;
+      border: none;
+      color: var(--gf-muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .btn-clear:hover {
+      color: var(--gf-text);
+      background: #f1f3f4;
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--gf-line);
+      padding: 12px 24px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+      z-index: 100;
+    }
+
+    .bottom-bar-in {
+      max-width: 770px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gf-muted);
+    }
+
+    .btn-submit {
+      background: var(--gf-purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: background-color .15s, box-shadow .15s;
+    }
+
+    .btn-submit:hover {
+      background: var(--gf-purple-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Result View */
+    .result-screen {
+      display: none;
+      animation: fadeIn .3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-card {
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .score-card h2 {
+      font-size: 24px;
+      color: var(--gf-text);
+      margin-bottom: 8px;
+    }
+
+    .score-badge {
+      display: inline-block;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gf-purple);
+      margin: 16px 0 8px;
+    }
+
+    .score-details {
+      font-size: 15px;
+      color: var(--gf-muted);
+      margin-bottom: 24px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--gf-purple);
+      border: 1px solid var(--gf-purple);
+      border-radius: 4px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .btn-secondary:hover {
+      background: #f3e8fd;
+    }
+
+    /* Review Mode styles */
+    body.review-mode .card {
+      pointer-events: none;
+    }
+    body.review-mode .btn-secondary,
+    body.review-mode .btn-submit,
+    body.review-mode .result-actions button {
+      pointer-events: auto;
+    }
+
+    .correct-answer {
+      background-color: var(--gf-green-bg) !important;
+      border: 1.5px solid var(--gf-green) !important;
+      border-radius: 6px;
+    }
+
+    .wrong-selected {
+      background-color: var(--gf-red-bg) !important;
+      border: 1.5px solid var(--gf-red) !important;
+      border-radius: 6px;
+    }
+
+    .review-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-inline-start: 8px;
+      display: inline-block;
+    }
+
+    .tag-correct {
+      background: var(--gf-green);
+      color: #fff;
+    }
+
+    .tag-wrong {
+      background: var(--gf-red);
+      color: #fff;
+    }
+
+    .correct-answer-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      background: #e6f4ea;
+      border: 1.5px solid #137333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-wrong-box {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: #fce8e6;
+      border: 1.5px solid #c5221f;
+      color: #c5221f;
+      font-size: 13.5px;
+    }
+
+    .banner-icon { font-size: 20px; }
+    .banner-title { font-size: 13px; font-weight: 600; color: #137333; }
+    .banner-text { font-size: 14.5px; color: #0d652d; margin-top: 2px; }
+
+    .q-result-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .badge-correct { background: #e6f4ea; color: #137333; }
+    .badge-wrong { background: #fce8e6; color: #c5221f; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .bottom-bar, .btn-clear, .result-actions { display: none !important; }
+      .card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
+    }
+  
+    .lec-filter-card {
+      padding: 16px 20px;
+    }
+    .lec-filter-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gf-muted);
+      margin-bottom: 10px;
+    }
+    .lec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .lec-chip {
+      border: 1px solid var(--gf-line);
+      background: #fff;
+      color: var(--gf-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .lec-chip:hover { border-color: var(--gf-purple); color: var(--gf-purple); }
+    .lec-chip.active { background: var(--gf-purple); color: #fff; border-color: var(--gf-purple); }
+    .q-ref-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gf-purple-dark);
+      background: #f3e8fd;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .flawed-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: #fef7e0;
+      border: 1.5px solid #f9ab00;
+      color: #8a5300;
+      font-size: 13px;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header Card -->
+  <div class="card header-card">
+    <h1>Pharmacology — Selected 12 Lectures MCQ Quiz</h1>
+    <div class="desc">
+      <b>جامعة الحدباء · Al-Hadba University — كلية الصيدلة (College of Pharmacy)</b><br>
+      اختبار إلكتروني تفاعلي بنمط Google Forms لمادة علم الأدوية (الملازم الـ 12 المحددة والمدققة)<br>
+      يتكون الاختبار من <b>162 سؤال اختيار من متعدد</b> (بدرجة واحدة لكل سؤال — المجموع 162 درجة).
+    </div>
+    <div class="meta-bar">
+      <span id="metaMarks">Total Marks: <b>162 Marks (1 mark / question)</b></span>
+      <span class="required-notice">* Indicates required question</span>
+    </div>
+  </div>
+
+  <!-- Lecture Mode Selector -->
+  <div class="card lec-filter-card" id="lecFilterCard">
+    <div class="lec-filter-title">📚 اختر نطاق الاختبار (الكل أو ملزمة محددة):</div>
+    <div class="lec-chips" id="lecChips">
+      <button type="button" class="lec-chip active" onclick="setLectureFilter('all', this)">All Lectures (162)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('antiarrhythmic', this)">Antiarrhythmics (67)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('antiepileptic', this)">Antiepileptics (38)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('chf', this)">CHF (37)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('anxiolytic', this)">Anxiolytics &amp; Hypnotics (11)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('anesthetics', this)">Anesthetics (5)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('git', this)">GIT Drugs (4)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('neuro', this)">Neurodegenerative (4)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('antipsychotic', this)">Antipsychotics (3)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('dermatology', this)">Dermatology (3)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('respiratory', this)">Respiratory (2)</button>
+      <button type="button" class="lec-chip" onclick="setLectureFilter('antidepressant', this)">Antidepressants (2)</button>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div class="result-screen" id="resultScreen">
+    <div class="card score-card">
+      <h2>🎉 لقد تم تسجيل إجاباتك بنجاح!</h2>
+      <p style="color:var(--gf-muted);margin-top:6px;">Your responses have been recorded.</p>
+      
+      <div class="score-badge" id="scoreDisplay">0 / 162</div>
+      <div class="score-details" id="scoreDetails">Percentage: 0%</div>
+
+      <div class="result-actions">
+        <button class="btn-submit" onclick="enableReviewMode()">🔍 View Score &amp; Answers (مراجعة الإجابات)</button>
+        <button class="btn-secondary" onclick="resetQuiz()">🔄 Retake Quiz (إعادة الاختبار)</button>
+        <button class="btn-secondary" onclick="window.print()">🖨️ Print Result (طباعة النتيجة)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Questions Container -->
+  <form id="quizForm">
+    <div id="questionsContainer"></div>
+  </form>
+
+</div>
+
+<!-- Sticky Bottom Bar -->
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-bar-in">
+    <div class="progress-text" id="progressIndicator">Answered: 0 / 162</div>
+    <button type="button" class="btn-submit" onclick="submitQuiz()">Submit · إرسال الاختبار</button>
+  </div>
+</div>
+
+<script>
+  const allQuestions = [
+  {
+    "id": 1,
+    "bankId": 3,
+    "ref": "Dermatology · p. 8",
+    "lecs": [
+      "dermatology"
+    ],
+    "q": "One of the following drugs for rosacea is used at sub-antimicrobial doses for its anti-inflammatory effect:",
+    "options": [
+      "Metronidazole",
+      "Erythromycin",
+      "Doxycycline",
+      "Tetracycline",
+      "Clindamycin"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 2,
+    "bankId": 4,
+    "ref": "Respiratory · p. 7, 12",
+    "lecs": [
+      "respiratory"
+    ],
+    "q": "What is the mechanism of intranasal cromolyn in allergic rhinitis?",
+    "options": [
+      "Vasoconstriction",
+      "Mast cell stabilization",
+      "Anticholinergic effect",
+      "Anti-IgE action",
+      "COX inhibition"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "bankId": 5,
+    "ref": "GIT Drugs · p. 3",
+    "lecs": [
+      "git"
+    ],
+    "q": "The mechanism of action of PPIs is:",
+    "options": [
+      "Competitive reversible inhibition of H2 receptors",
+      "Irreversible inhibition of H+/K+-ATPase",
+      "Neutralization of gastric acid",
+      "Coating of the ulcer crater",
+      "Stimulation of prostaglandin synthesis"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "bankId": 6,
+    "ref": "GIT Drugs · p. 12",
+    "lecs": [
+      "git"
+    ],
+    "q": "Which drug is effective for motion sickness?",
+    "options": [
+      "Chlorpromazine",
+      "Aprepitant",
+      "Ondansetron",
+      "Dexamethasone",
+      "Cyclizine"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 5,
+    "bankId": 7,
+    "ref": "GIT Drugs · p. 15",
+    "lecs": [
+      "git"
+    ],
+    "q": "……… is a laxative suitable for colonic lavage before endoscopic procedures:",
+    "options": [
+      "Senna",
+      "Polyethylene glycol",
+      "Bisacodyl",
+      "Lactulose",
+      "Mineral oil"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 6,
+    "bankId": 9,
+    "ref": "Anxiolytics · p. 8, 13 (Anesthetics p. 9)",
+    "lecs": [
+      "anxiolytic",
+      "anesthetics"
+    ],
+    "q": "Which of the following is a common adverse effect of midazolam?",
+    "options": [
+      "Increased alertness",
+      "Anterograde amnesia",
+      "Increased muscle strength",
+      "Decreased heart rate",
+      "Weight loss"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 7,
+    "bankId": 10,
+    "ref": "Anesthetics · p. 9",
+    "lecs": [
+      "anesthetics"
+    ],
+    "q": "Thiopental:",
+    "options": [
+      "is a potent anesthetic but weak analgesic",
+      "It is ultra short acting and has high lipid solubility",
+      "When administered I.V., it slowly enters the CNS and depresses its function",
+      "Thiopental has large effect on cardiovascular system",
+      "Both a and b"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 8,
+    "bankId": 11,
+    "ref": "Anxiolytics · p. 7",
+    "lecs": [
+      "anxiolytic"
+    ],
+    "q": "One of the following is particularly effective for difficulty falling asleep due to its rapid onset:",
+    "options": [
+      "Triazolam",
+      "Diazepam",
+      "Temazepam",
+      "Flurazepam",
+      "Clonazepam"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 9,
+    "bankId": 12,
+    "ref": "Anxiolytics · p. 15 (Antidepressants p. 13–14)",
+    "lecs": [
+      "anxiolytic",
+      "antidepressant"
+    ],
+    "q": "First-line pharmacotherapy for chronic anxiety disorders usually involves:",
+    "options": [
+      "benzodiazepines",
+      "barbiturates",
+      "SSRIs",
+      "Z-drugs",
+      "antihistamines"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 10,
+    "bankId": 13,
+    "ref": "Anxiolytics · p. 27 (Antidepressants p. 28, 32)",
+    "lecs": [
+      "anxiolytic",
+      "antidepressant"
+    ],
+    "q": "Which antidepressant is an atypical agent used off-label for insomnia?",
+    "options": [
+      "Sertraline",
+      "Trazodone",
+      "Fluoxetine",
+      "Paroxetine",
+      "Escitalopram"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 11,
+    "bankId": 14,
+    "ref": "Anesthetics · p. 10–11 & Antiarrhythmics · p. 12–13",
+    "lecs": [
+      "anesthetics",
+      "antiarrhythmic"
+    ],
+    "q": "A patient experiences a strong toxic effect after a large IV dose of lidocaine and is quickly treated with IV diazepam. Which toxicity is this patient most likely experiencing?",
+    "options": [
+      "Bronchoconstriction",
+      "Methemoglobinemia",
+      "Renal failure",
+      "Seizures",
+      "Tachycardia"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 12,
+    "bankId": 15,
+    "ref": "Antiarrhythmic Drugs · p. 23",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which antiarrhythmic is first line in acute SVT due to its very short half-life?",
+    "options": [
+      "Esmolol",
+      "Adenosine",
+      "Verapamil",
+      "Digoxin",
+      "Amiodarone"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 13,
+    "bankId": 16,
+    "ref": "Antiarrhythmic Drugs · p. 7–8",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Class IA drugs commonly cause:",
+    "options": [
+      "QT prolongation",
+      "QT shortening",
+      "No ECG changes",
+      "PR shortening",
+      "ST elevation"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 14,
+    "bankId": 17,
+    "ref": "Antiarrhythmic Drugs · p. 5, 11–12",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A 60-year-old woman with atypical chest pain has ECG showing ventricular tachycardia and ST-segment elevation (MI). Her arrhythmia will probably be treated initially with:",
+    "options": [
+      "Adenosine",
+      "Amiodarone",
+      "Lidocaine",
+      "Quinidine",
+      "Verapamil"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 15,
+    "bankId": 18,
+    "ref": "Antiarrhythmic Drugs · p. 17",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A 54-year-old pilot with inferior MI and ventricular tachycardia is given amiodarone. Amiodarone:",
+    "options": [
+      "Decreases PR interval in normal sinus rhythm",
+      "Increases action potential duration",
+      "Increases contractility",
+      "Often causes liver function abnormalities",
+      "Reduces resting potential"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 16,
+    "bankId": 19,
+    "ref": "Antiarrhythmic Drugs · p. 15–16",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A 60-year-old woman had a myocardial infarction. Which agent should be used to prevent life-threatening arrhythmias post-MI?",
+    "options": [
+      "Digoxin",
+      "Flecainide",
+      "Metoprolol",
+      "Procainamide",
+      "None of the above"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 17,
+    "bankId": 20,
+    "ref": "Antipsychotics · p. 7",
+    "lecs": [
+      "antipsychotic"
+    ],
+    "q": "Which antipsychotic is used in autism irritability?",
+    "options": [
+      "Risperidone",
+      "Chlorpromazine",
+      "Thioridazine",
+      "Pimozide",
+      "Thiothixene"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 18,
+    "bankId": 21,
+    "ref": "Antipsychotics · p. 2–3",
+    "lecs": [
+      "antipsychotic"
+    ],
+    "q": "Which antipsychotic has a strong metabolic risk?",
+    "options": [
+      "Fluphenazine",
+      "Haloperidol",
+      "Olanzapine",
+      "Pimozide",
+      "Thiothixene"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 19,
+    "bankId": 22,
+    "ref": "Dermatology (Chapter table — not on 15-slide summary)",
+    "lecs": [
+      "dermatology"
+    ],
+    "q": "Which corticosteroid is listed as high strength in ointment form?",
+    "options": [
+      "Triamcinolone acetonide 0.025%",
+      "Clobetasol propionate 0.05%",
+      "Triamcinolone acetonide 0.5%",
+      "Fluocinolone acetonide 0.025%",
+      "Fluocinonide 0.1%"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 20,
+    "bankId": 25,
+    "ref": "Antiarrhythmic Drugs · p. 22–23 (CHF p. 30, 35)",
+    "lecs": [
+      "antiarrhythmic",
+      "chf"
+    ],
+    "q": "Which drug is used for rate control in atrial fibrillation due to its AV node slowing effect?",
+    "options": [
+      "Digoxin",
+      "Verapamil",
+      "Diltiazem",
+      "All of the above",
+      "None of the above"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 21,
+    "bankId": 26,
+    "ref": "Neurodegenerative · p. 16",
+    "lecs": [
+      "neuro"
+    ],
+    "q": "What is the primary role of carbidopa when combined with levodopa?",
+    "options": [
+      "It enhances dopamine synthesis in the periphery",
+      "It inhibits peripheral dopamine decarboxylase",
+      "It acts as a dopamine receptor agonist",
+      "It increases dopamine metabolism",
+      "It blocks acetylcholine receptors"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 22,
+    "bankId": 27,
+    "ref": "Neurodegenerative · p. 24–25",
+    "lecs": [
+      "neuro"
+    ],
+    "q": "What is the primary therapeutic goal in Alzheimer's disease treatment?",
+    "options": [
+      "Increase dopamine levels",
+      "Reduce glutamate release",
+      "Improve cholinergic transmission",
+      "Block NMDA receptors",
+      "Enhance GABA activity"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 23,
+    "bankId": 28,
+    "ref": "Neurodegenerative · p. 27",
+    "lecs": [
+      "neuro"
+    ],
+    "q": "Which drug class is used to reduce inflammatory demyelination in multiple sclerosis?",
+    "options": [
+      "Dopamine agonists",
+      "Interferons",
+      "Acetylcholinesterase inhibitors",
+      "COMT inhibitors",
+      "Antimuscarinics"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 24,
+    "bankId": 29,
+    "ref": "Dermatology · p. 12",
+    "lecs": [
+      "dermatology"
+    ],
+    "q": "In psoriasis, which topical agent is a vitamin D analogue?",
+    "options": [
+      "Clobetasol",
+      "Calcipotriene",
+      "Tazarotene",
+      "Methotrexate",
+      "Acitretin"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 25,
+    "bankId": 30,
+    "ref": "Antiepileptic Drugs · p. 8 (Anxiolytics p. 8)",
+    "lecs": [
+      "antiepileptic",
+      "anxiolytic"
+    ],
+    "q": "……… is given intravenously or rectally to treat status epilepticus:",
+    "options": [
+      "Chlordiazepoxide",
+      "Lorazepam",
+      "Clobazam",
+      "Clonazepam",
+      "Diazepam"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 26,
+    "bankId": 31,
+    "ref": "Antiepileptic Drugs · p. 12",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Regarding pregabalin uses, the following is correct:",
+    "options": [
+      "Focal-onset seizures",
+      "Diabetic peripheral neuropathy",
+      "Postherpetic neuralgia",
+      "Fibromyalgia",
+      "All of the above"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 27,
+    "bankId": 32,
+    "ref": "GIT Drugs · p. 11",
+    "lecs": [
+      "git"
+    ],
+    "q": "Which receptor does ondansetron block?",
+    "options": [
+      "5-HT1",
+      "NK1",
+      "5-HT3",
+      "Dopamine",
+      "Muscarinic"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 28,
+    "bankId": 34,
+    "ref": "Anesthetics · p. 5, 8",
+    "lecs": [
+      "anesthetics"
+    ],
+    "q": "……… is an anesthetic agent that can trigger seizures:",
+    "options": [
+      "Halothane",
+      "Nitrous oxide",
+      "Desflurane",
+      "Enflurane",
+      "Isoflurane"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 29,
+    "bankId": 35,
+    "ref": "Anxiolytics · p. 23",
+    "lecs": [
+      "anxiolytic"
+    ],
+    "q": "Complex sleep behaviors such as sleep-driving with minimal daytime cognitive impairment may occur with:",
+    "options": [
+      "Buspirone",
+      "Zolpidem",
+      "Ramelteon",
+      "Diazepam",
+      "Doxepin"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 30,
+    "bankId": 37,
+    "ref": "Antiarrhythmic Drugs · p. 7–8",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Class IA drugs commonly cause:",
+    "options": [
+      "QT prolongation",
+      "QT shortening",
+      "No ECG changes",
+      "PR shortening",
+      "ST elevation"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 31,
+    "bankId": 38,
+    "ref": "Antipsychotics · p. 7",
+    "lecs": [
+      "antipsychotic"
+    ],
+    "q": "Which drug is used for intractable hiccups?",
+    "options": [
+      "Chlorpromazine",
+      "Haloperidol",
+      "Risperidone",
+      "Quetiapine",
+      "Ziprasidone"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 32,
+    "bankId": 39,
+    "ref": "Antiarrhythmic Drugs · p. 18",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Blue skin discoloration is linked to:",
+    "options": [
+      "Sotalol",
+      "Dronedarone",
+      "Amiodarone",
+      "Verapamil",
+      "Lidocaine"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 33,
+    "bankId": 40,
+    "ref": "Anxiolytics · p. 6",
+    "lecs": [
+      "anxiolytic"
+    ],
+    "q": "Which benzodiazepine is used for social anxiety disorder and phobias?",
+    "options": [
+      "Diazepam",
+      "Clonazepam",
+      "Temazepam",
+      "Flurazepam",
+      "Oxazepam"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 34,
+    "bankId": 41,
+    "ref": "Anxiolytics · p. 17, 19–22 (Anesthetics p. 9)",
+    "lecs": [
+      "anxiolytic",
+      "anesthetics"
+    ],
+    "q": "One of the following statements is correct regarding the anxiolytic and hypnotic agents:",
+    "options": [
+      "Phenobarbital shows analgesic properties",
+      "Diazepam and phenobarbital induce the cytochrome P450 enzyme system",
+      "Phenobarbital is useful in the treatment of acute intermittent porphyria",
+      "Phenobarbital induces respiratory depression",
+      "Buspirone has actions similar to those of the benzodiazepines"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 35,
+    "bankId": 42,
+    "ref": "Neurodegenerative · p. 16",
+    "lecs": [
+      "neuro"
+    ],
+    "q": "What is the primary role of carbidopa when combined with levodopa?",
+    "options": [
+      "It enhances dopamine synthesis in the periphery",
+      "It inhibits peripheral dopamine decarboxylase",
+      "It acts as a dopamine receptor agonist",
+      "It increases dopamine metabolism",
+      "It blocks acetylcholine receptors"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 36,
+    "bankId": 43,
+    "ref": "Antiarrhythmic Drugs · p. 7–8, 13, 15, 22",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A 55-year-old man with an abnormal ECG is suspected of antiarrhythmic overdose. Which drug is correctly paired with its ECG effects?",
+    "options": [
+      "Quinidine: Increased PR and decreased QT intervals",
+      "Flecainide: Increased QRS interval",
+      "Verapamil: Decreased PR interval",
+      "Lidocaine: Decreased QRS and PR interval",
+      "Metoprolol: Increased QRS duration"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 37,
+    "bankId": 44,
+    "ref": "Antiarrhythmic Drugs · p. 16, 19",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A drug increases the refractory period without affecting Phase 0:",
+    "options": [
+      "Flecainide",
+      "Lidocaine",
+      "Sotalol",
+      "Quinidine",
+      "Procainamide"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 38,
+    "bankId": 46,
+    "ref": "Respiratory · p. 11, 15",
+    "lecs": [
+      "respiratory"
+    ],
+    "q": "Which drug class is the most effective treatment for allergic rhinitis?",
+    "options": [
+      "Oral antihistamines",
+      "Intranasal corticosteroids",
+      "Nasal decongestants",
+      "Leukotriene antagonists",
+      "Intranasal cromolyn"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 39,
+    "bankId": 92,
+    "ref": "Antiepileptic Drugs · p. 9",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic drug shows saturable metabolism at a low serum concentration (zero-order kinetics)?",
+    "options": [
+      "Carbamazepine",
+      "Valproic acid",
+      "Phenytoin",
+      "Ethosuximide",
+      "Levetiracetam"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 40,
+    "bankId": 93,
+    "ref": "Antiepileptic Drugs · p. 4, 11",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "The specific binding of ethosuximide to its molecular target is most accurately described as:",
+    "options": [
+      "Prolonged inactivation of voltage-gated sodium channels",
+      "Blockade of T-type voltage-gated calcium channels",
+      "Allosteric modulation of the GABA-A receptor at the benzodiazepine site",
+      "Irreversible inhibition of GABA transaminase",
+      "Antagonism of the NMDA glutamate receptor"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 41,
+    "bankId": 94,
+    "ref": "Antiepileptic Drugs · p. 12",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic is a prodrug rapidly converted in the blood and is the standard of care for intramuscular administration?",
+    "options": [
+      "Primidone",
+      "Oxcarbazepine",
+      "Fosphenytoin",
+      "Lacosamide",
+      "Eslicarbazepine"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 42,
+    "bankId": 95,
+    "ref": "Antiepileptic Drugs · p. 14",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "A patient on lamotrigine is prescribed valproic acid. What is the pharmacokinetic consequence?",
+    "options": [
+      "Valproic acid induces glucuronidation of lamotrigine, reducing its half-life by half",
+      "Valproic acid inhibits lamotrigine metabolism, increasing its half-life by twofold and increasing the risk of severe rash",
+      "Lamotrigine displaces valproic acid from albumin binding sites, causing valproic acid toxicity",
+      "Valproic acid inhibits the renal excretion of lamotrigine, leading to acute renal failure",
+      "Lamotrigine induces CYP3A4, rapidly clearing valproic acid from the plasma"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 43,
+    "bankId": 96,
+    "ref": "Antiepileptic Drugs · p. 6, 12",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which second-generation antiepileptic is structurally related to GABA but does not act on GABA receptors, and has nonlinear PK due to a saturable gut transport system?",
+    "options": [
+      "Tiagabine",
+      "Vigabatrin",
+      "Pregabalin",
+      "Gabapentin",
+      "Levetiracetam"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 44,
+    "bankId": 97,
+    "ref": "Antiepileptic Drugs · p. 13",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "The mechanism of action of levetiracetam is uniquely characterized by selective binding to which target?",
+    "options": [
+      "Collapsin response mediator protein-2 (CRMP-2)",
+      "The α2-δ auxiliary subunit of voltage-gated calcium channels",
+      "The SV2A synaptic vesicular protein",
+      "The T-type calcium channel",
+      "The NMDA receptor complex"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 45,
+    "bankId": 98,
+    "ref": "Antiepileptic Drugs · p. 14–15",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which drug is a carbonic anhydrase inhibitor that can cause oligohidrosis, hyperthermia and urolithiasis?",
+    "options": [
+      "Ethosuximide",
+      "Valproic acid",
+      "Topiramate",
+      "Lamotrigine",
+      "Phenobarbital"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 46,
+    "bankId": 99,
+    "ref": "Antiepileptic Drugs · p. 11",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which agent produces use-dependent NMDA receptor block but is reserved for refractory epilepsy (Lennox–Gastaut) due to aplastic anemia and hepatitis?",
+    "options": [
+      "Vigabatrin",
+      "Felbamate",
+      "Rufinamide",
+      "Zonisamide",
+      "Lacosamide"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 47,
+    "bankId": 100,
+    "ref": "Antiepileptic Drugs · p. 11",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic is a succinimide effective only in primary generalized absence seizures, with mainly nausea and anorexia as adverse effects?",
+    "options": [
+      "Valproic acid",
+      "Clonazepam",
+      "Ethosuximide",
+      "Zonisamide",
+      "Lamotrigine"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 48,
+    "bankId": 101,
+    "ref": "Antiepileptic Drugs · p. 8",
+    "lecs": [
+      "antiepileptic",
+      "anxiolytic"
+    ],
+    "q": "What is the primary molecular mechanism of the anticonvulsant effect of benzodiazepines?",
+    "options": [
+      "They directly open chloride channels in the absence of GABA",
+      "They bind to an allosteric site to increase the affinity of GABA for its receptor, resulting in more frequent opening of chloride channels",
+      "They inhibit the reuptake of GABA into presynaptic terminals",
+      "They irreversibly inhibit GABA transaminase (GABA-T)",
+      "They block voltage-gated sodium channels in the inactive state"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 49,
+    "bankId": 102,
+    "ref": "Antiepileptic Drugs · p. 13",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic irreversibly inhibits GABA aminotransferase (GABA-T)?",
+    "options": [
+      "Tiagabine",
+      "Vigabatrin",
+      "Valproic acid",
+      "Gabapentin",
+      "Topiramate"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 50,
+    "bankId": 103,
+    "ref": "Antiepileptic Drugs · p. 9",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "A patient is prescribed carbamazepine. Which statement about its pharmacokinetics is correct?",
+    "options": [
+      "It is a strong inhibitor of hepatic enzymes",
+      "It has no active metabolites",
+      "It induces its own drug metabolism (autoinduction)",
+      "It follows zero-order pharmacokinetics",
+      "It is primarily excreted unchanged in the urine"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 51,
+    "bankId": 104,
+    "ref": "Antiepileptic Drugs · p. 12",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which statement best describes the pharmacokinetics of pregabalin?",
+    "options": [
+      "It is extensively metabolized by the liver via CYP3A4",
+      "It is highly protein-bound (>90%) and has a long half-life",
+      "It is eliminated renally (>90%) unchanged and requires dosage adjustment in renal dysfunction",
+      "It exhibits saturable zero-order kinetics",
+      "It is a potent inducer of cytochrome P450 enzymes"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 52,
+    "bankId": 105,
+    "ref": "Antiepileptic Drugs · p. 15",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic binds collapsin response mediator protein-2 (CRMP-2) and is a controlled substance due to potential euphoria?",
+    "options": [
+      "Zonisamide",
+      "Lacosamide",
+      "Levetiracetam",
+      "Topiramate",
+      "Tiagabine"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 53,
+    "bankId": 106,
+    "ref": "Antiepileptic Drugs · p. 13",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "The antiepileptic tiagabine exerts its therapeutic effect by:",
+    "options": [
+      "Blocking GABA uptake into presynaptic neurons, prolonging the inhibitory action of synaptically released GABA",
+      "Potentiating GABA action at the barbiturate site on the chloride channel",
+      "Directly activating GABA-B receptors",
+      "Inhibiting the enzyme GABA transaminase",
+      "Blocking voltage-gated calcium channels"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 54,
+    "bankId": 107,
+    "ref": "Antiepileptic Drugs · p. 10",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which is the most serious adverse effect of valproic acid that requires monitoring of hepatic enzymes?",
+    "options": [
+      "Nausea and anorexia",
+      "Hepatotoxicity",
+      "Weight gain",
+      "Alopecia",
+      "Renal stones"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 55,
+    "bankId": 108,
+    "ref": "Antiepileptic Drugs · p. 10",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Carbamazepine is known to cause water retention. What electrolyte abnormality is associated?",
+    "options": [
+      "Hyperkalemia",
+      "Hypernatremia",
+      "Hyponatremia",
+      "Hypocalcemia",
+      "Hypercalcemia"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 56,
+    "bankId": 109,
+    "ref": "Antiepileptic Drugs · p. 4, 11",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic acts specifically by blocking T-type calcium channels and is used for absence seizures?",
+    "options": [
+      "Valproic acid",
+      "Ethosuximide",
+      "Carbamazepine",
+      "Phenytoin",
+      "Lamotrigine"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 57,
+    "bankId": 110,
+    "ref": "Antiepileptic Drugs · p. 8",
+    "lecs": [
+      "antiepileptic",
+      "anxiolytic"
+    ],
+    "q": "In status epilepticus, which route of diazepam is preferred in this emergency setting?",
+    "options": [
+      "Intramuscular (IM)",
+      "Subcutaneous (SC)",
+      "Intravenous (IV) or Rectally",
+      "Oral (PO)",
+      "Intrathecal"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 58,
+    "bankId": 111,
+    "ref": "Antiepileptic Drugs · p. 12",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Why is phenytoin sodium not given intramuscularly?",
+    "options": [
+      "It is poorly absorbed from muscle tissue",
+      "It causes tissue damage and necrosis",
+      "It precipitates in the muscle and forms a depot",
+      "It causes severe, immediate anaphylaxis",
+      "It is rapidly inactivated by muscle esterases"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 59,
+    "bankId": 112,
+    "ref": "Antiepileptic Drugs · p. 13",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which drug is a piracetam analog that binds selectively to SV2A and is excreted unchanged in the urine?",
+    "options": [
+      "Brivaracetam",
+      "Levetiracetam",
+      "Topiramate",
+      "Zonisamide",
+      "Lacosamide"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 60,
+    "bankId": 113,
+    "ref": "Antiepileptic Drugs · p. 15",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "The mechanism of action of zonisamide includes:",
+    "options": [
+      "Blockade of voltage-gated sodium channels and T-type calcium currents",
+      "Irreversible inhibition of GABA-T",
+      "Direct agonism at the GABA-A receptor",
+      "Blockade of the NMDA receptor",
+      "Inhibition of the SV2A protein"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 61,
+    "bankId": 114,
+    "ref": "Antiepileptic Drugs · p. 15",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic is a sulfonamide derivative with a broad spectrum, limited carbonic anhydrase activity, and potentially serious skin rashes?",
+    "options": [
+      "Topiramate",
+      "Zonisamide",
+      "Acetazolamide",
+      "Ethosuximide",
+      "Valproic acid"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 62,
+    "bankId": 115,
+    "ref": "Antiepileptic Drugs · p. 10",
+    "lecs": [
+      "antiepileptic",
+      "anxiolytic"
+    ],
+    "q": "Which is a characteristic of phenobarbital's mechanism of action?",
+    "options": [
+      "It binds to the benzodiazepine receptor site",
+      "It enhances the inhibitory effects of GABA by potentiating GABA action on chloride entry without binding at the benzodiazepine receptor",
+      "It directly blocks voltage-gated sodium channels",
+      "It inhibits the reuptake of GABA",
+      "It is a direct GABA agonist"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 63,
+    "bankId": 116,
+    "ref": "Antiepileptic Drugs · p. 13",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which adverse effect is specifically associated with vigabatrin?",
+    "options": [
+      "Gingival hyperplasia",
+      "Visual field loss",
+      "Aplastic anemia",
+      "Kidney stones",
+      "Hyperthermia"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 64,
+    "bankId": 117,
+    "ref": "Antiepileptic Drugs · p. 14",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Lamotrigine is metabolized primarily by which pathway?",
+    "options": [
+      "CYP3A4 oxidation",
+      "Glucuronidation to the 2-N-glucuronide",
+      "Renal excretion unchanged",
+      "Acetylation",
+      "Sulfation"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 65,
+    "bankId": 118,
+    "ref": "Antiepileptic Drugs · p. 11",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which drug is an analog of meprobamate with broad-spectrum activity but is reserved for refractory epilepsy due to aplastic anemia risk?",
+    "options": [
+      "Felbamate",
+      "Carisbamate",
+      "Lacosamide",
+      "Rufinamide",
+      "Topiramate"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 66,
+    "bankId": 119,
+    "ref": "Antiepileptic Drugs · p. 12",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which drug is approved for partial seizures and postherpetic neuralgia, with nonlinear PK due to a saturable transport system?",
+    "options": [
+      "Pregabalin",
+      "Gabapentin",
+      "Lamotrigine",
+      "Zonisamide",
+      "Topiramate"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 67,
+    "bankId": 120,
+    "ref": "Antiepileptic Drugs · p. 11",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which drug is a prodrug rapidly reduced to a monohydroxy (10-hydroxy) metabolite and is a weaker enzyme inducer than carbamazepine?",
+    "options": [
+      "Primidone",
+      "Fosphenytoin",
+      "Oxcarbazepine",
+      "Eslicarbazepine",
+      "Lacosamide"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 68,
+    "bankId": 121,
+    "ref": "Antiepileptic Drugs · p. 14",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which drug blocks voltage-gated Na+ and Ca2+ channels, decreases glutamate release, and is also approved for bipolar disorder?",
+    "options": [
+      "Carbamazepine",
+      "Valproic acid",
+      "Lamotrigine",
+      "Phenytoin",
+      "Levetiracetam"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 69,
+    "bankId": 122,
+    "ref": "Antiepileptic Drugs · p. 11",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic drug is a succinimide derivative?",
+    "options": [
+      "Ethosuximide",
+      "Valproic acid",
+      "Phenytoin",
+      "Carbamazepine",
+      "Lamotrigine"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 70,
+    "bankId": 123,
+    "ref": "Antiepileptic Drugs · p. 12",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic is a structural analog of GABA not acting at GABA receptors, and is well tolerated by the elderly with partial seizures?",
+    "options": [
+      "Pregabalin",
+      "Gabapentin",
+      "Vigabatrin",
+      "Tiagabine",
+      "Valproic acid"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 71,
+    "bankId": 124,
+    "ref": "Antiepileptic Drugs · p. 13",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic is an irreversible inhibitor of GABA-T and useful in partial seizures and West's syndrome (infantile spasms)?",
+    "options": [
+      "Tiagabine",
+      "Vigabatrin",
+      "Valproic acid",
+      "Gabapentin",
+      "Pregabalin"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 72,
+    "bankId": 125,
+    "ref": "Antiepileptic Drugs · p. 11",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which statement about primidone is correct?",
+    "options": [
+      "It is an inactive prodrug",
+      "It has two active metabolites, phenobarbital and phenyl ethylmalonamide, which have longer half-lives than the parent drug",
+      "It is excreted unchanged in the urine",
+      "It is a potent inhibitor of CYP450 enzymes",
+      "It is used primarily for absence seizures"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 73,
+    "bankId": 126,
+    "ref": "Antiepileptic Drugs · p. 4, 11",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which pairing of antiepileptic with its unique mechanism is correct?",
+    "options": [
+      "Ethosuximide – Blocks T-type calcium channels",
+      "Phenytoin – Inhibits GABA transaminase",
+      "Valproic acid – Blocks SV2A protein",
+      "Levetiracetam – Blocks NMDA receptors",
+      "Topiramate – Is a direct GABA agonist"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 74,
+    "bankId": 127,
+    "ref": "Antiepileptic Drugs · p. 13",
+    "lecs": [
+      "antiepileptic"
+    ],
+    "q": "Which antiepileptic is a piracetam analog that binds to SV2A?",
+    "options": [
+      "Levetiracetam",
+      "Brivaracetam",
+      "Valproic acid",
+      "Lamotrigine",
+      "Topiramate"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 75,
+    "bankId": 128,
+    "ref": "Antiarrhythmic Drugs · p. 3, 6–7",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A drug selectively suppresses ectopic pacemaker activity with little effect on normal pacemaker activity. Which property explains this?",
+    "options": [
+      "Selective stimulation of SA nodal calcium channels",
+      "Increased potassium influx during Phase 4",
+      "Increased conduction through the AV node",
+      "Prolongation of the resting membrane potential",
+      "Preferential suppression of cells with abnormally high discharge rates"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 76,
+    "bankId": 129,
+    "ref": "Antiarrhythmic Drugs · p. 2–3",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "An arrhythmia originates from an abnormal impulse generated outside the SA node. Which term describes this?",
+    "options": [
+      "Normal sinus automaticity",
+      "Ectopic pacemaker activity",
+      "Physiological AV conduction",
+      "Normal ventricular repolarization",
+      "Complete conduction recovery"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 77,
+    "bankId": 130,
+    "ref": "Antiarrhythmic Drugs · p. 3",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A drug decreases the slope of Phase 4 depolarization and raises threshold potential. What is the expected effect?",
+    "options": [
+      "Increased frequency of spontaneous discharge",
+      "Increased automaticity in ectopic pacemakers",
+      "Reduced frequency of pacemaker discharge",
+      "Increased conduction velocity through the AV node",
+      "Shortening of the ventricular action potential in all tissues"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 78,
+    "bankId": 131,
+    "ref": "Antiarrhythmic Drugs · p. 6–7",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A drug binds preferentially to open and inactivated sodium channels and produces greater blockade during rapid activation. Which property explains this?",
+    "options": [
+      "Reverse use-dependence",
+      "Use-dependence",
+      "Voltage-independent blockade",
+      "Calcium-dependent blockade",
+      "Competitive adrenergic antagonism"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 79,
+    "bankId": 132,
+    "ref": "Antiarrhythmic Drugs · p. 11",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "An antiarrhythmic rapidly associates and dissociates from Na+ channels and preferentially affects depolarized or rapidly firing tissue. Which subgroup?",
+    "options": [
+      "Class IA",
+      "Class IB",
+      "Class IC",
+      "Class II",
+      "Class IV",
+      "Class III"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 80,
+    "bankId": 133,
+    "ref": "Antiarrhythmic Drugs · p. 7, 9",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which combination correctly describes Class IA antiarrhythmic drugs?",
+    "options": [
+      "Marked conduction slowing with no effect on action potential duration",
+      "Shortening of action potential duration and reduced repolarization time",
+      "Slowing of Phase 0 with prolongation of action potential duration",
+      "Selective inhibition of calcium channels in the AV node",
+      "Selective inhibition of β-adrenergic receptors"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 81,
+    "bankId": 134,
+    "ref": "Antiarrhythmic Drugs · p. 11",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with ischemic ventricular arrhythmia is treated with lidocaine. Which electrophysiological effect is expected?",
+    "options": [
+      "Prolongation of Phase 3 repolarization",
+      "Shortening of Phase 3 repolarization",
+      "Marked prolongation of Phase 0",
+      "Increased calcium-dependent AV conduction",
+      "Increased action potential duration"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 82,
+    "bankId": 135,
+    "ref": "Antiarrhythmic Drugs · p. 7, 13",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which drug is most associated with marked conduction slowing while having little effect on action potential duration?",
+    "options": [
+      "Quinidine",
+      "Procainamide",
+      "Lidocaine",
+      "Flecainide",
+      "Amiodarone"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 83,
+    "bankId": 136,
+    "ref": "Antiarrhythmic Drugs · p. 11–12",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with a history of MI develops a ventricular arrhythmia. Which drug is particularly useful in this setting?",
+    "options": [
+      "Quinidine",
+      "Lidocaine",
+      "Flecainide",
+      "Verapamil",
+      "Diltiazem"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 84,
+    "bankId": 137,
+    "ref": "Antiarrhythmic Drugs · p. 11, 13",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which pharmacological characteristic distinguishes Class IC from Class IB drugs?",
+    "options": [
+      "Rapid dissociation from sodium channels",
+      "Preferential activity in rapidly firing tissue only",
+      "Slow dissociation from sodium channels",
+      "Selective blockade of potassium channels",
+      "Selective blockade of calcium channels"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 85,
+    "bankId": 138,
+    "ref": "Antiarrhythmic Drugs · p. 6, 14–15",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with prior MI and impaired LV function is considered for flecainide. Which concern is most important?",
+    "options": [
+      "Severe hypoglycemia",
+      "Negative inotropic effects and proarrhythmia",
+      "Pulmonary fibrosis",
+      "Severe anticholinergic toxicity",
+      "Thyroid dysfunction"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 86,
+    "bankId": 139,
+    "ref": "Antiarrhythmic Drugs · p. 7, 11",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which drug has relatively rapid interaction with sodium channels and shortens the action potential duration?",
+    "options": [
+      "Quinidine",
+      "Procainamide",
+      "Disopyramide",
+      "Lidocaine",
+      "Flecainide"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 87,
+    "bankId": 140,
+    "ref": "Antiarrhythmic Drugs · p. 6–7",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Why do Class I antiarrhythmic drugs exhibit use-dependence?",
+    "options": [
+      "They bind more strongly to fully recovered resting channels",
+      "They bind preferentially to open and inactivated sodium channels",
+      "They permanently inhibit all sodium channels",
+      "They stimulate sodium channel synthesis",
+      "They bind exclusively to calcium channels"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 88,
+    "bankId": 141,
+    "ref": "Antiarrhythmic Drugs · p. 6–7",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A sodium channel blocker has a greater effect on rapidly depolarizing cells than normal cells. Which therapeutic advantage does this provide?",
+    "options": [
+      "Complete elimination of normal sinus rhythm",
+      "Preferential suppression of abnormally active cardiac tissue",
+      "Increased ventricular contractility",
+      "Increased AV nodal conduction",
+      "Prevention of all forms of bradycardia"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 89,
+    "bankId": 142,
+    "ref": "Antiarrhythmic Drugs · p. 9",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient on quinidine develops tinnitus, headache, blurred vision and GI disturbances. Which syndrome?",
+    "options": [
+      "Serotonin syndrome",
+      "Cinchonism",
+      "Neuroleptic malignant syndrome",
+      "Cholinergic crisis",
+      "Anticholinergic withdrawal syndrome"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 90,
+    "bankId": 143,
+    "ref": "Antiarrhythmic Drugs · p. 9",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient on digoxin is prescribed quinidine and digoxin levels rise. Which mechanism explains this?",
+    "options": [
+      "Increased hepatic metabolism of digoxin",
+      "Increased renal secretion of digoxin",
+      "Reduced renal clearance of digoxin",
+      "Increased intestinal metabolism of digoxin",
+      "Increased protein synthesis"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 91,
+    "bankId": 144,
+    "ref": "Antiarrhythmic Drugs · p. 8–9",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which additional action contributes to quinidine-induced QT prolongation?",
+    "options": [
+      "Inhibition of potassium channels",
+      "Stimulation of potassium channels",
+      "Activation of calcium pumps",
+      "Increased sodium-potassium ATPase activity",
+      "Selective blockade of β1 receptors"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 92,
+    "bankId": 145,
+    "ref": "Antiarrhythmic Drugs · p. 10",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Procainamide is metabolized to N-acetylprocainamide (NAPA). Which describes NAPA's activity?",
+    "options": [
+      "It has predominantly Class I",
+      "It has properties resembling Class III activity",
+      "It selectively blocks calcium channels",
+      "It produces strong β-adrenergic antagonism",
+      "It shortens the action potential by blocking sodium channels"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 93,
+    "bankId": 146,
+    "ref": "Antiarrhythmic Drugs · p. 10",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with impaired LV function worsens after disopyramide. Which property explains this?",
+    "options": [
+      "Strong positive inotropic action",
+      "Negative inotropic action",
+      "Selective β1 stimulation",
+      "Increased calcium entry into myocardial cells",
+      "Increased cardiac sympathetic activity"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 94,
+    "bankId": 147,
+    "ref": "Antiarrhythmic Drugs · p. 13",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient receiving tocainide develops a progressive serious adverse effect which is:",
+    "options": [
+      "Interstitial pulmonary fibrosis",
+      "Thyroid storm",
+      "Cinchonism",
+      "Severe urinary retention",
+      "Drug-induced lupus"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 95,
+    "bankId": 148,
+    "ref": "Antiarrhythmic Drugs · p. 15",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient on flecainide develops a life-threatening ventricular tachyarrhythmia. Which characteristic of this drug class is most relevant?",
+    "options": [
+      "Strong potassium channel activation",
+      "Selective inhibition of AV nodal calcium currents",
+      "Extremely short duration of action",
+      "Absence of cardiac conduction effects",
+      "Potential to aggravate preexisting arrhythmias"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 96,
+    "bankId": 149,
+    "ref": "Antiarrhythmic Drugs · p. 7, 13",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which statement best describes the effect of flecainide on Phase 0?",
+    "options": [
+      "It markedly depresses the rate of Phase 0 upstroke",
+      "It selectively prolongs Phase 2",
+      "It completely inhibits Phase 3 repolarization",
+      "It increases the slope of Phase 4",
+      "It has no effect on myocardial depolarization"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 97,
+    "bankId": 150,
+    "ref": "Antiarrhythmic Drugs · p. 14",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which additional effect may limit flecainide in congestive heart failure?",
+    "options": [
+      "Positive chronotropic action",
+      "Negative inotropic action",
+      "Increased renal perfusion",
+      "Increased AV nodal conduction",
+      "Increased myocardial contractility"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 98,
+    "bankId": 151,
+    "ref": "Antiarrhythmic Drugs · p. 15",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which drug has a half-life of about 16–20 hours and little biotransformation?",
+    "options": [
+      "Lidocaine",
+      "Flecainide",
+      "Adenosine",
+      "Esmolol",
+      "Procainamide"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 99,
+    "bankId": 152,
+    "ref": "Antiarrhythmic Drugs · p. 15",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "After a previous MI, a patient receives propranolol. Which benefit is associated with its antiarrhythmic action?",
+    "options": [
+      "Increased incidence of sudden cardiac death",
+      "Reduced incidence of sudden arrhythmic death",
+      "Increased ventricular automaticity",
+      "Shortening of the AV nodal refractory period",
+      "Increased sympathetic stimulation of the myocardium"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 100,
+    "bankId": 153,
+    "ref": "Antiarrhythmic Drugs · p. 16",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which drug is most appropriate for rapid IV β-blockade for an acute perioperative tachyarrhythmia?",
+    "options": [
+      "Propranolol",
+      "Metoprolol",
+      "Esmolol",
+      "Quinidine",
+      "Disopyramide"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 101,
+    "bankId": 154,
+    "ref": "Antiarrhythmic Drugs · p. 16",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Compared with propranolol, metoprolol is associated with which advantage?",
+    "options": [
+      "Greater risk of bronchospasm",
+      "Reduced risk of bronchospasm",
+      "Complete absence of CNS penetration",
+      "No hepatic metabolism",
+      "Strong potassium channel blockade"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 102,
+    "bankId": 155,
+    "ref": "Antiarrhythmic Drugs · p. 15",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which electrophysiological effect is expected after β-blockade in pacemaker tissue?",
+    "options": [
+      "Increased Phase 4 slope",
+      "Decreased Phase 4 slope",
+      "Increased spontaneous firing rate",
+      "Increased AV nodal conduction velocity",
+      "Increased calcium-dependent automaticity"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 103,
+    "bankId": 156,
+    "ref": "Antiarrhythmic Drugs · p. 15",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with atrial fibrillation receives a β-blocker for rate control. Which action contributes most?",
+    "options": [
+      "Increased conduction through the AV node",
+      "Prolongation of AV nodal conduction",
+      "Shortening of the AV nodal refractory period",
+      "Increased ventricular automaticity",
+      "Selective inhibition of ventricular sodium channels"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 104,
+    "bankId": 157,
+    "ref": "Antiarrhythmic Drugs · p. 16",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which drug has a very short duration of action and is useful when rapid adjustment of β-blockade is needed?",
+    "options": [
+      "Quinidine",
+      "Esmolol",
+      "Amiodarone",
+      "Flecainide",
+      "Dronedarone"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 105,
+    "bankId": 158,
+    "ref": "Antiarrhythmic Drugs · p. 15",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which combination best represents the major effects of Class II antiarrhythmic drugs?",
+    "options": [
+      "Increased heart rate, increased automaticity, shortened AV conduction",
+      "Decreased heart rate, reduced automaticity, prolonged AV conduction",
+      "Increased contractility, increased Phase 4 slope, prolonged QT",
+      "Reduced potassium efflux, prolonged ventricular repolarization",
+      "Reduced calcium entry, increased ventricular conduction velocity"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 106,
+    "bankId": 159,
+    "ref": "Antiarrhythmic Drugs · p. 8, 16, 19",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient on a potassium channel blocker develops QT prolongation. Which mechanism best explains this?",
+    "options": [
+      "Shortening of ventricular action potential duration",
+      "Prolongation of ventricular repolarization",
+      "Increased sodium channel recovery",
+      "Increased calcium influx during Phase 4",
+      "Reduced ventricular refractory period"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 107,
+    "bankId": 160,
+    "ref": "Antiarrhythmic Drugs · p. 17",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with refractory supraventricular and ventricular tachyarrhythmias is treated with amiodarone. Which is its dominant electrophysiological effect?",
+    "options": [
+      "Shortening of action potential duration",
+      "Prolongation of action potential duration and refractory period",
+      "Selective shortening of AV nodal refractoriness",
+      "Increased sodium channel recovery",
+      "Increased Phase 4 depolarization"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 108,
+    "bankId": 161,
+    "ref": "Antiarrhythmic Drugs · p. 17–18",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient on long-term amiodarone develops abnormal thyroid function. Which structural feature is relevant?",
+    "options": [
+      "Sulfur-containing group",
+      "Iodine content",
+      "Fluorinated aromatic ring",
+      "Calcium-binding group",
+      "Phosphate ester"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 109,
+    "bankId": 162,
+    "ref": "Antiarrhythmic Drugs · p. 18",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which pharmacokinetic property is characteristic of amiodarone?",
+    "options": [
+      "Half-life of approximately 15 seconds",
+      "Half-life of several weeks",
+      "Complete renal elimination within 2 hours",
+      "No tissue accumulation",
+      "Immediate maximal clinical effect after the first oral dose"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 110,
+    "bankId": 163,
+    "ref": "Antiarrhythmic Drugs · p. 18",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient begins amiodarone therapy. Without a loading dose, how long may the full clinical effect take to develop?",
+    "options": [
+      "24 hours",
+      "48 hours",
+      "5 days",
+      "Approximately 6 weeks",
+      "6 months"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 111,
+    "bankId": 164,
+    "ref": "Antiarrhythmic Drugs · p. 18",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which adverse-effect profile is most characteristic of long-term amiodarone therapy?",
+    "options": [
+      "Pulmonary fibrosis, thyroid dysfunction, hepatotoxicity, and photosensitivity",
+      "Severe lupus syndrome, Cinchonism, and pulmonary fibrosis",
+      "Urinary retention, constipation, and blurred vision",
+      "Hypoglycemia, hyperkalemia, and renal failure",
+      "Severe ototoxicity and nephrotoxicity only"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 112,
+    "bankId": 165,
+    "ref": "Antiarrhythmic Drugs · p. 18",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient develops blue skin discoloration after prolonged amiodarone therapy. What is the explanation?",
+    "options": [
+      "Increased melanin synthesis caused by β-blockade",
+      "Iodine accumulation",
+      "Reduced bilirubin clearance",
+      "Increased hemoglobin concentration",
+      "Calcium deposition in the dermis"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 113,
+    "bankId": 166,
+    "ref": "Antiarrhythmic Drugs · p. 18",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which characteristic distinguishes dronedarone from amiodarone?",
+    "options": [
+      "Greater lipophilicity and longer half-life",
+      "Lower tissue accumulation and shorter half-life",
+      "Greater iodine content",
+      "Exclusive Class I activity",
+      "Complete absence of gastrointestinal adverse effects"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 114,
+    "bankId": 167,
+    "ref": "Antiarrhythmic Drugs · p. 18",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with atrial fibrillation is switched from amiodarone to dronedarone. Which advantage is expected?",
+    "options": [
+      "Greater efficacy in preventing AF recurrence",
+      "Lower risk of thyroid-related adverse effects",
+      "Longer half-life and greater tissue accumulation",
+      "Complete absence of gastrointestinal adverse effects",
+      "Stronger ventricular sodium channel blockade"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 115,
+    "bankId": 168,
+    "ref": "Antiarrhythmic Drugs · p. 19",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which statement best describes sotalol?",
+    "options": [
+      "It is exclusively a sodium channel blocker",
+      "It has Class III activity and nonselective β-blocking activity",
+      "It is a selective calcium channel blocker",
+      "It has only Class II activity",
+      "It is a nucleoside that inhibits AV nodal conduction"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 116,
+    "bankId": 169,
+    "ref": "Antiarrhythmic Drugs · p. 19",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which mechanism explains sotalol-induced prolongation of the effective refractory period?",
+    "options": [
+      "Inhibition of delayed rectifier potassium current",
+      "Activation of fast sodium channels",
+      "Inhibition of AV nodal calcium channels only",
+      "Stimulation of potassium efflux",
+      "Increased Phase 4 depolarization"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 117,
+    "bankId": 170,
+    "ref": "Antiarrhythmic Drugs · p. 20",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which pharmacokinetic description is correct for dofetilide?",
+    "options": [
+      "Half-life of 15 seconds with hepatic elimination",
+      "Half-life of 10 hours with predominantly urinary excretion",
+      "Half-life of several weeks with adipose accumulation",
+      "Half-life of 2–3 hours with extensive acetylation",
+      "Half-life of 16–20 hours with minimal biotransformation"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 118,
+    "bankId": 171,
+    "ref": "Antiarrhythmic Drugs · p. 20",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which phase of the pacemaker action potential is particularly affected by calcium channel blockade in nodal tissue?",
+    "options": [
+      "Phase 0",
+      "Phase 1",
+      "Phase 2",
+      "Phase 3",
+      "Phase 4"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 119,
+    "bankId": 172,
+    "ref": "Antiarrhythmic Drugs · p. 20, 22",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Verapamil and diltiazem are particularly effective against arrhythmias involving which structure?",
+    "options": [
+      "Ventricular myocardium exclusively",
+      "AV node",
+      "Aortic valve",
+      "Papillary muscles",
+      "SA node exclusively"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 120,
+    "bankId": 173,
+    "ref": "Antiarrhythmic Drugs · p. 22",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with atrial fibrillation receives verapamil. Which therapeutic effect is expected?",
+    "options": [
+      "Conversion of AF to sinus rhythm",
+      "Reduction of ventricular response rate",
+      "Increased ventricular conduction velocity",
+      "Increased ventricular automaticity",
+      "Shortening of AV nodal refractory period"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 121,
+    "bankId": 174,
+    "ref": "Antiarrhythmic Drugs · p. 22",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Verapamil and diltiazem bind preferentially to which state of calcium channels?",
+    "options": [
+      "Fully resting channels only",
+      "Open and depolarized channels",
+      "Permanently inactivated channels only",
+      "Channels located exclusively in skeletal muscle",
+      "Channels that are independent of membrane potential"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 122,
+    "bankId": 175,
+    "ref": "Antiarrhythmic Drugs · p. 22",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with rapid AV nodal conduction receives verapamil. Why is the drug more effective during tachycardia?",
+    "options": [
+      "Calcium channels remain closed for longer periods",
+      "Use-dependent blockade produces greater inhibition during rapid activation",
+      "Sodium channel recovery becomes faster",
+      "Potassium efflux is completely inhibited",
+      "β-adrenergic receptors become more sensitive"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 123,
+    "bankId": 176,
+    "ref": "Antiarrhythmic Drugs · p. 23",
+    "lecs": [
+      "antiarrhythmic",
+      "chf"
+    ],
+    "q": "A patient with atrial fibrillation receives digoxin to control the ventricular response. Which action is most relevant?",
+    "options": [
+      "Shortening of AV nodal refractory period",
+      "Prolongation of AV nodal effective refractory period",
+      "Increased AV nodal conduction velocity",
+      "Prolongation of ventricular action potential duration",
+      "Increased ventricular automaticity at therapeutic concentrations"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 124,
+    "bankId": 177,
+    "ref": "Antiarrhythmic Drugs · p. 23",
+    "lecs": [
+      "antiarrhythmic",
+      "chf"
+    ],
+    "q": "A patient develops ventricular tachycardia after digoxin accumulation. Which explanation accounts for this?",
+    "options": [
+      "Digoxin toxicity can produce ectopic ventricular beats",
+      "Digoxin selectively blocks ventricular sodium channels",
+      "Digoxin prevents all ventricular automaticity",
+      "Digoxin produces permanent AV nodal blockade",
+      "Digoxin shortens all cardiac refractory periods"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 125,
+    "bankId": 178,
+    "ref": "Antiarrhythmic Drugs · p. 23",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which drug is the drug of choice for acute termination of paroxysmal SVT?",
+    "options": [
+      "Digoxin",
+      "Adenosine",
+      "Flecainide",
+      "Procainamide",
+      "Disopyramide"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 126,
+    "bankId": 179,
+    "ref": "Antiarrhythmic Drugs · p. 23",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "Which adverse effects may follow IV adenosine?",
+    "options": [
+      "Flushing, chest pain, and hypotension",
+      "Pulmonary fibrosis and thyroid dysfunction",
+      "Cinchonism and lupus syndrome",
+      "Urinary retention and constipation",
+      "Severe photosensitivity and hepatotoxicity"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 127,
+    "bankId": 180,
+    "ref": "Antiarrhythmic Drugs · p. 23",
+    "lecs": [
+      "antiarrhythmic",
+      "chf"
+    ],
+    "q": "Which drug is most appropriate to reduce ventricular rate in AF by prolonging AV nodal refractoriness?",
+    "options": [
+      "Digoxin",
+      "Flecainide",
+      "Lidocaine",
+      "Mexiletine",
+      "Tocainide"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 128,
+    "bankId": 181,
+    "ref": "Antiarrhythmic Drugs · p. 13–14",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient with heart failure is considered for an antiarrhythmic with marked Na+ channel blocking and negative inotropic effect. Which drug should raise concern?",
+    "options": [
+      "Adenosine",
+      "Flecainide",
+      "Esmolol",
+      "Lidocaine",
+      "Diltiazem"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 129,
+    "bankId": 182,
+    "ref": "Antiarrhythmic Drugs · p. 8–9",
+    "lecs": [
+      "antiarrhythmic"
+    ],
+    "q": "A patient on an antiarrhythmic develops prolonged QT and polymorphic VT. Which drug/mechanism is most consistent?",
+    "options": [
+      "Lidocaine, increased sodium influx",
+      "Quinidine, potassium channel inhibition",
+      "Esmolol, β1 receptor stimulation",
+      "Verapamil, increased calcium influx",
+      "Adenosine, increased AV nodal conduction"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 130,
+    "bankId": 183,
+    "ref": "Antiarrhythmic Drugs · p. 15–16, 20, 22–23",
+    "lecs": [
+      "antiarrhythmic",
+      "chf"
+    ],
+    "q": "Which set correctly represents drugs for rate control in AF acting via: Ca2+ channel blockade, β-adrenergic antagonism, and increased AV nodal refractoriness?",
+    "options": [
+      "Lidocaine, flecainide, quinidine",
+      "Verapamil, metoprolol, digoxin",
+      "Mexiletine, procainamide, amiodarone",
+      "Dofetilide, quinidine, lidocaine",
+      "Flecainide, adenosine, tocainide"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 131,
+    "bankId": 184,
+    "ref": "Congestive Heart Failure · p. 4",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which of the following is a cause of HF?",
+    "options": [
+      "Arteriosclerotic heart disease",
+      "Valvular heart disease",
+      "Dilated cardiomyopathy",
+      "Congenital heart disease",
+      "All of the above"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 132,
+    "bankId": 185,
+    "ref": "Congestive Heart Failure · p. 13",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which is a consequence of ACE-inhibitor therapy in HF?",
+    "options": [
+      "Increased afterload and preload",
+      "Decreased vascular resistance and venous tone",
+      "Increased aldosterone",
+      "Increased sympathetic activity",
+      "Reduced cardiac output"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 133,
+    "bankId": 186,
+    "ref": "Congestive Heart Failure · p. 13",
+    "lecs": [
+      "chf"
+    ],
+    "q": "ACE inhibitors improve survival in HF by all EXCEPT:",
+    "options": [
+      "Reducing afterload",
+      "Reducing preload",
+      "Blunting angiotensin II-mediated aldosterone release",
+      "Increasing bradykinin degradation",
+      "Reducing sympathetic activation"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 134,
+    "bankId": 187,
+    "ref": "Congestive Heart Failure · p. 14",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which ACE inhibitor has the highest bioavailability?",
+    "options": [
+      "Captopril",
+      "Enalapril",
+      "Lisinopril",
+      "Ramipril",
+      "Quinapril"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 135,
+    "bankId": 188,
+    "ref": "Congestive Heart Failure · p. 14",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which ACE inhibitor has the shortest half-life?",
+    "options": [
+      "Captopril",
+      "Enalapril",
+      "Lisinopril",
+      "Ramipril",
+      "Fosinopril"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 136,
+    "bankId": 189,
+    "ref": "Congestive Heart Failure · p. 16",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Losartan undergoes:",
+    "options": [
+      "No metabolism",
+      "Extensive first-pass metabolism to active metabolite",
+      "Renal excretion unchanged",
+      "Glucuronidation only",
+      "Zero-order kinetics"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 137,
+    "bankId": 190,
+    "ref": "Congestive Heart Failure · p. 17",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Aldosterone antagonists prevent:",
+    "options": [
+      "Sodium retention, potassium excretion, and myocardial hypertrophy",
+      "Potassium retention and sodium excretion",
+      "Vasodilation",
+      "Bradykinin accumulation",
+      "Renin release"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 138,
+    "bankId": 191,
+    "ref": "Congestive Heart Failure · p. 17",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Eplerenone differs from spironolactone by:",
+    "options": [
+      "Being a loop diuretic",
+      "Having greater mineralocorticoid receptor selectivity",
+      "Being an ACE inhibitor",
+      "Causing gynecomastia more frequently",
+      "Having no diuretic effect"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 139,
+    "bankId": 192,
+    "ref": "Congestive Heart Failure · p. 13, 17",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Aldosterone antagonists should be used cautiously with:",
+    "options": [
+      "ACE inhibitors or ARBs",
+      "Nitrates",
+      "Hydralazine",
+      "Beta-blockers",
+      "Digoxin"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 140,
+    "bankId": 193,
+    "ref": "Congestive Heart Failure · p. 18",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which beta-blockers have shown benefit in HF?",
+    "options": [
+      "Atenolol, propranolol, nadolol",
+      "Bisoprolol, carvedilol, metoprolol",
+      "Labetalol, esmolol, timolol",
+      "Sotalol, acebutolol, pindolol",
+      "Nebivolol only"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 141,
+    "bankId": 194,
+    "ref": "Congestive Heart Failure · p. 18",
+    "lecs": [
+      "chf"
+    ],
+    "q": "The benefit of beta-blockers in HF is attributed to:",
+    "options": [
+      "Increasing heart rate",
+      "Preventing changes from chronic sympathetic activation",
+      "Increasing contractility acutely",
+      "Vasodilation only",
+      "Reducing preload only"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 142,
+    "bankId": 195,
+    "ref": "Congestive Heart Failure · p. 18",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Beta-blockers in HF have been shown to:",
+    "options": [
+      "Worsen systolic function",
+      "Improve systolic functioning and reverse cardiac remodeling",
+      "Have no effect on remodeling",
+      "Increase mortality",
+      "Cause tachycardia"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 143,
+    "bankId": 196,
+    "ref": "Congestive Heart Failure · p. 18, 25",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which is a contraindication to beta-blocker use in HF?",
+    "options": [
+      "Stable NYHA class II",
+      "Cardiogenic shock",
+      "Mild hypertension",
+      "History of MI",
+      "Reduced ejection fraction"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 144,
+    "bankId": 197,
+    "ref": "Congestive Heart Failure · p. 18",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Metoprolol succinate is preferred over metoprolol tartrate in HF because:",
+    "options": [
+      "It is shorter acting",
+      "It provides sustained release and proven mortality benefit",
+      "It is not β1-selective",
+      "It has α-blocking activity",
+      "It is excreted renally"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 145,
+    "bankId": 198,
+    "ref": "Congestive Heart Failure · p. 18",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which beta-blocker is non-selective with α1-blocking properties?",
+    "options": [
+      "Bisoprolol",
+      "Metoprolol",
+      "Carvedilol",
+      "Atenolol",
+      "Esmolol"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 146,
+    "bankId": 199,
+    "ref": "Congestive Heart Failure · p. 6, 18",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Beta-blockers improve HF by all EXCEPT:",
+    "options": [
+      "Reducing heart rate",
+      "Reducing myocardial oxygen demand",
+      "Reverse remodeling",
+      "Increasing sympathetic drive",
+      "Reducing arrhythmic risk"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 147,
+    "bankId": 200,
+    "ref": "Congestive Heart Failure · p. 19",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Diuretics in HF primarily provide:",
+    "options": [
+      "Mortality benefit",
+      "Symptom relief by reducing pulmonary congestion and peripheral edema",
+      "Reverse remodeling",
+      "RAAS blockade",
+      "Increased contractility"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 148,
+    "bankId": 201,
+    "ref": "Congestive Heart Failure · p. 19",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which is commonly used as a diuretic in HF?",
+    "options": [
+      "Mannitol",
+      "Spironolactone",
+      "Furosemide",
+      "Acetazolamide",
+      "Hydrochlorothiazide"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 149,
+    "bankId": 202,
+    "ref": "Congestive Heart Failure · p. 19",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Metolazone is classified as:",
+    "options": [
+      "Carbonic anhydrase inhibitor",
+      "Thiazide-like diuretic",
+      "Potassium-sparing diuretic",
+      "Osmotic diuretic",
+      "Loop diuretic"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 150,
+    "bankId": 203,
+    "ref": "Congestive Heart Failure · p. 19, 35",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which electrolyte disturbance is most associated with loop diuretics?",
+    "options": [
+      "Hypokalemia",
+      "Hypernatremia",
+      "Hypercalcemia",
+      "Hyperphosphatemia",
+      "Hyperkalemia"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 151,
+    "bankId": 204,
+    "ref": "Congestive Heart Failure · p. 10, 13, 18–19",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Diuretics in HF should be used:",
+    "options": [
+      "In mild HF, often with hydralazine",
+      "To relieve congestion, often with CCBs and alpha-blockers",
+      "To relieve congestion, often with RAAS inhibitors and beta-blockers",
+      "As monotherapy for mortality benefit",
+      "In diastolic HF, often with CCBs and nitroprusside"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 152,
+    "bankId": 205,
+    "ref": "Congestive Heart Failure · p. 20",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Nitrates reduce preload by:",
+    "options": [
+      "Reducing heart rate",
+      "Increasing contractility",
+      "Reducing arterial resistance",
+      "Blocking aldosterone",
+      "Increasing venous capacitance"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 153,
+    "bankId": 206,
+    "ref": "Congestive Heart Failure · p. 20",
+    "lecs": [
+      "chf"
+    ],
+    "q": "The combination of hydralazine and isosorbide dinitrate is used in HF when:",
+    "options": [
+      "Patients have mild HF only",
+      "Beta-blockers are contraindicated",
+      "ACEIs are first-line",
+      "Patients are hypotensive",
+      "Standard therapy is contraindicated or additional vasodilator response is required"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 154,
+    "bankId": 207,
+    "ref": "Congestive Heart Failure · p. 20",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which vasodilator combination improves survival in HF, particularly in African-American patients?",
+    "options": [
+      "Amlodipine + nitroglycerin",
+      "Hydralazine + isosorbide dinitrate",
+      "Prazosin + nitrates",
+      "Nitroglycerin + nitroprusside",
+      "Minoxidil + nitrates"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 155,
+    "bankId": 208,
+    "ref": "Congestive Heart Failure · p. 20",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which is TRUE about vasodilators in HF?",
+    "options": [
+      "Reduce preload only",
+      "Nitrates reduce preload; hydralazine reduces afterload",
+      "Nitrates reduce afterload",
+      "Reduce afterload only",
+      "All of the above"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 156,
+    "bankId": 209,
+    "ref": "Congestive Heart Failure · p. 28–30, 32",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Digoxin in HF:",
+    "options": [
+      "Improves mortality",
+      "Is first-line therapy",
+      "Is an ACE inhibitor",
+      "Has no role",
+      "None of the above"
+    ],
+    "correct": 4
+  },
+  {
+    "id": 157,
+    "bankId": 210,
+    "ref": "Congestive Heart Failure · p. 30, 34–35",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which statement about digoxin is TRUE?",
+    "options": [
+      "It inhibits Na+/K+-ATPase",
+      "It is a vasodilator",
+      "Cause hyperkalemia",
+      "Cause arrhythmias",
+      "Both a and c"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 158,
+    "bankId": 211,
+    "ref": "Congestive Heart Failure · p. 13, 17, 19",
+    "lecs": [
+      "chf"
+    ],
+    "q": "Which drug is most likely to cause hypokalemia?",
+    "options": [
+      "Eplerenone",
+      "Spironolactone",
+      "Furosemide",
+      "Lisinopril",
+      "Losartan"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 159,
+    "bankId": 212,
+    "ref": "Congestive Heart Failure · p. 13–16",
+    "lecs": [
+      "chf"
+    ],
+    "q": "A 68-year-old with HFrEF (EF 28%) on lisinopril, carvedilol and furosemide develops cough and angioedema. What is the next step?",
+    "options": [
+      "Increase lisinopril dose",
+      "Add spironolactone",
+      "Switch lisinopril to losartan",
+      "Switch furosemide to metolazone",
+      "Add digoxin"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 160,
+    "bankId": 213,
+    "ref": "Congestive Heart Failure · p. 13–14",
+    "lecs": [
+      "chf"
+    ],
+    "q": "A 65-year-old with HFrEF started on an ACE inhibitor has creatinine rise from 1.0 to 1.4 mg/dL after 2 weeks. What is the most appropriate action?",
+    "options": [
+      "Switch to ARB",
+      "Stop ACE inhibitor immediately",
+      "Continue and monitor; acceptable rise",
+      "Add spironolactone",
+      "Increase diuretic dose"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 161,
+    "bankId": 214,
+    "ref": "Congestive Heart Failure · p. 18",
+    "lecs": [
+      "chf"
+    ],
+    "q": "A 70-year-old with HFrEF on metoprolol tartrate has persistent symptoms. Which change is most appropriate?",
+    "options": [
+      "Switch to metoprolol succinate",
+      "Increase metoprolol tartrate dose",
+      "Add another beta-blocker",
+      "Stop beta-blocker",
+      "Switch to atenolol"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 162,
+    "bankId": 215,
+    "ref": "Congestive Heart Failure · p. 17",
+    "lecs": [
+      "chf"
+    ],
+    "q": "A patient with HFrEF on lisinopril, metoprolol succinate and spironolactone develops gynecomastia. Which drug is most likely responsible?",
+    "options": [
+      "Lisinopril",
+      "Metoprolol",
+      "Spironolactone",
+      "Furosemide",
+      "Digoxin"
+    ],
+    "correct": 2
+  }
+];
+  let activeQuestions = allQuestions.slice();
+  let userAnswers = {};
+  let isReviewMode = false;
+  let currentLec = 'all';
+
+  function setLectureFilter(lec, btn) {
+    if (isReviewMode) return;
+    currentLec = lec;
+    document.querySelectorAll('.lec-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    activeQuestions = (lec === 'all')
+      ? allQuestions.slice()
+      : allQuestions.filter(q => q.lecs.includes(lec));
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = "";
+    const letters = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+    const gradedTotal = activeQuestions.filter(q => q.correct >= 0).length;
+    document.getElementById("metaMarks").innerHTML = `Total Marks: <b>${gradedTotal} Marks</b> (${activeQuestions.length} questions shown)`;
+
+    activeQuestions.forEach((q, idx) => {
+      const qNum = q.id;
+      const dispNum = idx + 1;
+
+      const card = document.createElement("div");
+      card.className = "card q-card" + (userAnswers[qNum] !== undefined ? " active" : "");
+      card.id = `qCard_${qNum}`;
+
+      let optionsHtml = "";
+      q.options.forEach((optText, optIdx) => {
+        const checkedAttr = (userAnswers[qNum] === optIdx) ? "checked" : "";
+        optionsHtml += `
+          <div class="option-item" id="opt_${qNum}_${optIdx}" onclick="document.getElementById('radio_${qNum}_${optIdx}').click();">
+            <input type="radio"
+                   name="question_${qNum}"
+                   id="radio_${qNum}_${optIdx}"
+                   value="${optIdx}"
+                   ${checkedAttr}
+                   onclick="event.stopPropagation(); selectOption(${qNum}, ${optIdx});">
+            <label class="option-label" for="radio_${qNum}_${optIdx}" onclick="event.stopPropagation();">
+              <span class="option-letter">(${letters[optIdx]})</span> ${optText}
+            </label>
+          </div>
+        `;
+      });
+
+      const ptsLabel = q.correct >= 0 ? "1 point" : "0 pts (Bank Error)";
+      card.innerHTML = `
+        <div class="q-ref-tag">📚 ${q.ref} · Bank #${q.bankId}</div>
+        <div class="q-header">
+          <div class="q-title">
+            <span style="font-weight:700;color:var(--gf-purple);">${dispNum}.</span> ${q.q}
+            <span style="color:var(--gf-red)"> *</span>
+          </div>
+          <div class="q-points" id="points_${qNum}">${ptsLabel}</div>
+        </div>
+
+        <div class="options-group">
+          ${optionsHtml}
+        </div>
+
+        <div class="card-footer" id="footer_${qNum}">
+          <button type="button" class="btn-clear" onclick="clearOption(${qNum})">Clear selection · مسح الاختيار</button>
+        </div>
+
+        <div id="feedback_${qNum}" style="display:none;"></div>
+      `;
+      container.appendChild(card);
+    });
+
+    updateProgress();
+  }
+
+  function selectOption(qNum, optIdx) {
+    if (isReviewMode) return;
+    userAnswers[qNum] = optIdx;
+    const card = document.getElementById(`qCard_${qNum}`);
+    if (card) card.classList.add("active");
+    updateProgress();
+  }
+
+  function clearOption(qNum) {
+    if (isReviewMode) return;
+    delete userAnswers[qNum];
+    const radios = document.getElementsByName(`question_${qNum}`);
+    radios.forEach(r => r.checked = false);
+    const card = document.getElementById(`qCard_${qNum}`);
+    if (card) card.classList.remove("active");
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const answered = activeQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+    document.getElementById("progressIndicator").textContent = `Answered: ${answered} / ${activeQuestions.length}`;
+  }
+
+  function submitQuiz() {
+    const totalShown = activeQuestions.length;
+    const answeredCount = activeQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+
+    if (answeredCount < totalShown) {
+      const confirmSubmit = confirm(`لقد قمت بالإجابة على ${answeredCount} من أصل ${totalShown} سؤالاً.\nهل أنت متأكد من رغبتك في تسليم الاختبار الآن؟`);
+      if (!confirmSubmit) return;
+    }
+
+    let score = 0;
+    let maxScore = 0;
+    activeQuestions.forEach(q => {
+      if (q.correct >= 0) {
+        maxScore++;
+        if (userAnswers[q.id] === q.correct) score++;
+      }
+    });
+
+    const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+    document.getElementById("scoreDisplay").textContent = `${score} / ${maxScore}`;
+    document.getElementById("scoreDetails").innerHTML = `
+      النسبة المئوية: <b>${pct}%</b><br>
+      ${pct >= 50 ? "🎉 مبارك! لقد اجتزت الاختبار بنجاح." : "⚠️ استمر في المحاولة ومراجعة الملازم المحددة."}
+    `;
+
+    document.getElementById("resultScreen").style.display = "block";
+    document.getElementById("quizForm").style.display = "none";
+    document.getElementById("lecFilterCard").style.display = "none";
+    document.getElementById("bottomBar").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function enableReviewMode() {
+    isReviewMode = true;
+    document.body.classList.add("review-mode");
+    document.getElementById("quizForm").style.display = "block";
+    document.getElementById("resultScreen").style.display = "block";
+
+    const letters = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+    activeQuestions.forEach(q => {
+      const qNum = q.id;
+      const chosen = userAnswers[qNum];
+      const card = document.getElementById(`qCard_${qNum}`);
+      const pointsEl = document.getElementById(`points_${qNum}`);
+      const footerEl = document.getElementById(`footer_${qNum}`);
+      const fbContainer = document.getElementById(`feedback_${qNum}`);
+
+      if (footerEl) footerEl.style.display = "none";
+
+      if (q.correct < 0) {
+        if (card) card.style.borderLeft = "6px solid #f9ab00";
+        if (pointsEl) pointsEl.innerHTML = `<span class="q-result-badge" style="background:#fef7e0;color:#8a5300;">⚠️ 0 / 0 (Bank Error)</span>`;
+        if (fbContainer) {
+          fbContainer.style.display = "block";
+          fbContainer.innerHTML = `<div class="flawed-banner"><b>⚠️ ملاحظة:</b> هذا السؤال يحتوي على خطأ في خيارات البنك الأصلي (غير محسوب بالدرجة).</div>`;
+        }
+        return;
+      }
+
+      const isCorrect = (chosen !== undefined && chosen === q.correct);
+      const correctChoiceText = `(${letters[q.correct]}) ${q.options[q.correct]}`;
+
+      if (card) card.style.borderLeft = isCorrect ? "6px solid var(--gf-green)" : "6px solid var(--gf-red)";
+      if (pointsEl) {
+        pointsEl.innerHTML = isCorrect
+          ? `<span class="q-result-badge badge-correct">✓ 1 / 1 point</span>`
+          : `<span class="q-result-badge badge-wrong">✕ 0 / 1 point</span>`;
+      }
+
+      q.options.forEach((optText, optIdx) => {
+        const optEl = document.getElementById(`opt_${qNum}_${optIdx}`);
+        if (!optEl) return;
+        const labelEl = optEl.querySelector(".option-label");
+
+        if (optIdx === q.correct) {
+          optEl.classList.add("correct-answer");
+          if (labelEl) {
+            labelEl.innerHTML = `<b style="color:#137333">(${letters[optIdx]}) ${optText}</b> <span class="review-tag tag-correct">✓ الإجابة الصحيحة (Correct Answer)</span>`;
+          }
+        } else if (chosen === optIdx && !isCorrect) {
+          optEl.classList.add("wrong-selected");
+          if (labelEl) {
+            labelEl.innerHTML = `<span style="text-decoration:line-through;color:#c5221f">(${letters[optIdx]}) ${optText}</span> <span class="review-tag tag-wrong">✕ إجابتك المسجلة (Your Choice)</span>`;
+          }
+        }
+      });
+
+      if (fbContainer) {
+        fbContainer.style.display = "block";
+        let studentChoiceHtml = "";
+        if (!isCorrect) {
+          studentChoiceHtml = (chosen !== undefined)
+            ? `<div class="user-wrong-box"><b>✕ إجابتك المسجلة (Your Answer):</b> (${letters[chosen]}) ${q.options[chosen]}</div>`
+            : `<div class="user-wrong-box"><b>⚠️ لم تقم باختيار إجابة لهذا السؤال (No answer selected)</b></div>`;
+        }
+        fbContainer.innerHTML = `
+          <div class="correct-answer-banner">
+            <div class="banner-icon">🎯</div>
+            <div class="banner-content">
+              <div class="banner-title">الإجابة الصحيحة النموذجية (Correct Answer):</div>
+              <div class="banner-text"><b>${correctChoiceText}</b></div>
+            </div>
+          </div>
+          ${studentChoiceHtml}
+        `;
+      }
+    });
+
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    if (activeQuestions.length > 0) {
+      const firstQ = document.getElementById(`qCard_${activeQuestions[0].id}`);
+      if (firstQ) firstQ.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  function resetQuiz() {
+    if (!confirm("هل تريد إعادة ضبط الاختبار وبدء محاولة جديدة؟")) return;
+    userAnswers = {};
+    isReviewMode = false;
+    document.body.classList.remove("review-mode");
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("quizForm").style.display = "block";
+    document.getElementById("lecFilterCard").style.display = "block";
+    document.getElementById("bottomBar").style.display = "flex";
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  renderQuiz();
+</script>
+
+</body>
+</html>
